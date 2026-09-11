@@ -1,0 +1,231 @@
+# Copyright (C) 2026 tlloancy
+# This file is distributed under the same license as the tlloancy Review QR package.
+msgid ""
+msgstr ""
+"Project-Id-Version: tlloancy Review QR 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tlloancy-review-qr\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-05T00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: Cursor\n"
+"X-Domain: tlloancy-review-qr\n"
+
+msgid "Type a business name, a Place ID, or paste any review link."
+msgstr ""
+
+msgid "Add a Google Places API key in Settings → tlloancy Review QR to search Google listings. You can still paste any review URL in the block."
+msgstr ""
+
+msgid "Enter an API key first."
+msgstr ""
+
+msgid "Places API (New) rejected the key. Enable Places API (New) or the legacy Places API."
+msgstr ""
+
+msgid "Google did not return a valid search response."
+msgstr ""
+
+msgid "tlloancy Review QR"
+msgstr ""
+
+msgid "Defaults"
+msgstr ""
+
+msgid "Google Places API key"
+msgstr ""
+
+msgid "Default heading"
+msgstr ""
+
+msgid "Default QR size"
+msgstr ""
+
+msgid "Open review link"
+msgstr ""
+
+msgid "Let us know what you think of us!"
+msgstr ""
+
+msgid "The block works with any review URL. The API key is only needed if you want the magnifying-glass search for Google Business listings."
+msgstr ""
+
+msgid "Test key"
+msgstr ""
+
+msgid "Create a key in Google Cloud, enable Places API (New) or Places API, and restrict it to your site. Optional: you can always paste a Google Maps URL, a Place ID, or any other review link in the block."
+msgstr ""
+
+msgid "Get an API key"
+msgstr ""
+
+msgid "Used when you insert a new block. Each block heading stays editable."
+msgstr ""
+
+msgid "pixels (each block can override this)"
+msgstr ""
+
+msgid "Open the scanned link in a new tab on the website (phones scanning the printed QR still open their camera browser)."
+msgstr ""
+
+msgid "Search a Google listing or paste any review link. The block writes your heading and a QR code that opens that destination."
+msgstr ""
+
+msgid "Testing…"
+msgstr ""
+
+msgid "The key can search Google listings."
+msgstr ""
+
+msgid "The key was rejected."
+msgstr ""
+
+msgid "Enter a valid http(s) URL."
+msgstr ""
+
+msgid "Review QR code"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Search with the magnifying glass"
+msgstr ""
+
+msgid "Type a business name or paste any review URL…"
+msgstr ""
+
+msgid "Type a Google business name, a Place ID, or paste any review URL. Pick a result to preview the heading and QR. The same search sits at the top of the tlloancy Review QR block on any page."
+msgstr ""
+
+msgid "Find a listing or link"
+msgstr ""
+
+msgid "Shortcode"
+msgstr ""
+
+msgid "On a page or post, add the tlloancy Review QR block: the magnifying-glass field is the first thing in the block."
+msgstr ""
+
+msgid "Find a destination"
+msgstr ""
+
+msgid "Search a Google listing, Place ID, or paste any review URL…"
+msgstr ""
+
+msgid "Any review link"
+msgstr ""
+
+msgid "Search failed."
+msgstr ""
+
+msgid "Could not build the QR code."
+msgstr ""
+
+msgid "Review destination"
+msgstr ""
+
+msgid "Change destination"
+msgstr ""
+
+msgid "Use the search field in the block, or paste a URL below."
+msgstr ""
+
+msgid "Review URL"
+msgstr ""
+
+msgid "Google, Facebook, Trustpilot, TripAdvisor, a form on your site — any https link works."
+msgstr ""
+
+msgid "Display"
+msgstr ""
+
+msgid "QR size"
+msgstr ""
+
+msgid "Show the place or link name under the QR"
+msgstr ""
+
+msgid "Open the link in a new tab on the website"
+msgstr ""
+
+msgid "Add a Google API key"
+msgstr ""
+
+msgid "if you want listing autocomplete. Pasting a URL always works."
+msgstr ""
+
+msgid "Pick a Google listing or paste any review link. A QR code is created automatically."
+msgstr ""
+
+msgid "These defaults apply to new blocks and to saved shortcodes. They do not add or remove QR codes from the list above."
+msgstr ""
+
+msgid "Find and save a QR"
+msgstr ""
+
+msgid "Type a business name, a Place ID, or paste a review URL. Choosing a result saves the QR to the list below — that is separate from Save Changes at the bottom (heading and size only)."
+msgstr ""
+
+msgid "Saved QR codes"
+msgstr ""
+
+msgid "Each card is a saved QR. Copy its shortcode onto a page, widget, or page builder. Delete removes it from this list; pages that still use that shortcode will go blank."
+msgstr ""
+
+msgid "Nothing saved yet. Pick a result above."
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Saved. Copy the shortcode from the list."
+msgstr ""
+
+msgid "Already in the list. Copy the shortcode from that card."
+msgstr ""
+
+msgid "Could not save this QR."
+msgstr ""
+
+msgid "Copied."
+msgstr ""
+
+msgid "Delete this saved QR? Shortcodes that use it will stop showing a code."
+msgstr ""
+
+msgid "Could not delete this QR."
+msgstr ""
+
+msgid "That saved QR was not found."
+msgstr ""
+
+msgid "Each card is a saved QR. Download PNG to print (counter, table, window). SVG is for a print shop. Copy the shortcode onto a page if you also want it on the site."
+msgstr ""
+
+msgid "Download PNG"
+msgstr ""
+
+msgid "Download SVG"
+msgstr ""
+
+msgid "PNG download needs the PHP GD extension."
+msgstr ""
+
+msgid "Could not build the PNG."
+msgstr ""
+
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+msgid "Place search is unavailable right now."
+msgstr ""
+
+msgid "Heading plus a QR code for any review link. Search Google listings like a place finder, or paste any URL."
+msgstr ""

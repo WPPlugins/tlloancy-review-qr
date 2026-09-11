@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "srqr/review-qr",
+  "title": "tlloancy Review QR",
+  "category": "widgets",
+  "icon": "camera",
+  "description": "Heading plus a QR code for any review link. Search Google listings like a place finder, or paste any URL.",
+  "keywords": [ "qr", "review", "google", "feedback", "scan" ],
+  "textdomain": "tlloancy-review-qr",
+  "editorScript": "srqr-editor",
+  "editorStyle": "srqr-editor",
+  "style": "srqr-style",
+  "supports": {
+    "html": false,
+    "align": [ "left", "center", "right", "wide" ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "url": {
+      "type": "string",
+      "default": ""
+    },
+    "placeId": {
+      "type": "string",
+      "default": ""
+    },
+    "placeName": {
+      "type": "string",
+      "default": ""
+    },
+    "placeAddress": {
+      "type": "string",
+      "default": ""
+    },
+    "source": {
+      "type": "string",
+      "default": ""
+    },
+    "size": {
+      "type": "number",
+      "default": 0
+    },
+    "newTab": {
+      "type": "boolean"
+    },
+    "showName": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

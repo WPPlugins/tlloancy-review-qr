@@ -1,0 +1,153 @@
+.srqr-editor {
+	font-family: inherit;
+	color: inherit;
+}
+
+.srqr-editor__canvas {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75em;
+	padding: 8px 0;
+	text-align: center;
+}
+
+.srqr-search {
+	position: relative;
+	width: min(100%, 36rem);
+	text-align: left;
+}
+
+.srqr-search__label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.srqr-search__field {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 0 12px 0 14px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.srqr-search__field:focus-within {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.srqr-loupe {
+	flex: 0 0 auto;
+	display: block;
+	color: #1d2327;
+}
+
+.srqr-search__input {
+	flex: 1;
+	margin: 0;
+	padding: 10px 0;
+	border: 0;
+	box-shadow: none;
+	background: transparent;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.srqr-search__input:focus {
+	outline: none;
+	box-shadow: none;
+}
+
+.srqr-search__list {
+	position: absolute;
+	z-index: 20;
+	left: 0;
+	right: 0;
+	margin: 4px 0 0;
+	padding: 4px 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+	max-height: 16rem;
+	overflow: auto;
+}
+
+.srqr-search__item {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: 100%;
+	margin: 0;
+	padding: 8px 12px;
+	border: 0;
+	background: transparent;
+	text-align: left;
+	cursor: pointer;
+}
+
+.srqr-search__item:hover,
+.srqr-search__item:focus {
+	background: #f0f0f1;
+}
+
+.srqr-search__item strong {
+	font-size: 13px;
+}
+
+.srqr-search__item span {
+	margin-top: 2px;
+	color: #646970;
+	font-size: 12px;
+}
+
+.srqr-search__error,
+.srqr-editor__hint {
+	margin: 0;
+	color: #646970;
+	font-size: 13px;
+}
+
+.srqr-search__error {
+	color: #d63638;
+}
+
+.srqr-editor__heading {
+	margin: 0;
+	width: min(100%, 36rem);
+	font-size: 1.25em;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.srqr-editor__qr {
+	max-width: 100%;
+	background: #fff;
+	line-height: 0;
+}
+
+.srqr-editor__qr svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.srqr-editor__meta {
+	margin: 0;
+	font-size: 13px;
+	color: #646970;
+}
+
+.srqr-inspector-dest {
+	margin-bottom: 12px;
+}
+
+.srqr-inspector-dest .description {
+	word-break: break-all;
+}
