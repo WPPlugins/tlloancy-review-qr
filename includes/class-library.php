@@ -288,8 +288,8 @@ class SRQR_Library {
 		$place_id = isset( $row['place_id'] ) ? preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $row['place_id'] ) : '';
 		return array(
 			'id'       => $id,
-			'name'     => isset( $row['name'] ) ? sanitize_text_field( (string) $row['name'] ) : '',
-			'address'  => isset( $row['address'] ) ? sanitize_text_field( (string) $row['address'] ) : '',
+			'name'     => isset( $row['name'] ) ? mb_substr( sanitize_text_field( (string) $row['name'] ), 0, 200 ) : '',
+			'address'  => isset( $row['address'] ) ? mb_substr( sanitize_text_field( (string) $row['address'] ), 0, 300 ) : '',
 			'place_id' => $place_id,
 			'url'      => $url,
 			'created'  => isset( $row['created'] ) ? absint( $row['created'] ) : 0,

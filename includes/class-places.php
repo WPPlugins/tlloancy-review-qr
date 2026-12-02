@@ -17,7 +17,7 @@ class SRQR_Places {
 	 * @return array{results: array<int, array<string, string>>, error?: string}
 	 */
 	public static function search( $query, $lang = '' ) {
-		$query = trim( wp_unslash( $query ) );
+		$query = trim( (string) $query );
 		$lang  = self::sanitize_lang( $lang );
 		if ( '' === $query ) {
 			return array( 'results' => array() );
@@ -27,6 +27,21 @@ class SRQR_Places {
 		if ( $from_url ) {
 			return array( 'results' => array( $from_url ) );
 		}
+
+		$cache_key = 'srqr_s_' . md5( strtolower( $query ) . '|' . $lang );
+		$cached    = get_transient( $cache_key );
+		if ( is_array( $cached ) && isset( $cached['results'] ) ) {
+			return $cached;
+		}
+
+		// At most one live lookup every 2 seconds per user (Nominatim asks for 1 request/second at most).
+		$throttle = 'srqr_t_' . get_current_user_id();
+		if ( get_transient( $throttle ) ) {
+			return array(
+				'results' => array( self::maps_query_result( $query ) ),
+			);
+		}
+		set_transient( $throttle, 1, 2 );
 
 		if ( self::looks_like_place_id( $query ) ) {
 			return array(
@@ -64,7 +79,9 @@ class SRQR_Places {
 			);
 		}
 
-		return array( 'results' => array_slice( $places, 0, 8 ) );
+		$out = array( 'results' => array_slice( $places, 0, 8 ) );
+		set_transient( $cache_key, $out, DAY_IN_SECONDS );
+		return $out;
 	}
 
 	/**
@@ -203,7 +220,7 @@ class SRQR_Places {
 			add_query_arg( $args, 'https://photon.komoot.io/api/' ),
 			array(
 				'timeout'    => 8,
-				'user-agent' => 'SimpleReviewQR/' . SRQR_VERSION . '; ' . home_url( '/' ),
+				'user-agent' => 'TlloancyReviewQR/' . SRQR_VERSION . '; ' . home_url( '/' ),
 			)
 		);
 
@@ -275,7 +292,7 @@ class SRQR_Places {
 		$url = add_query_arg( $args, 'https://nominatim.openstreetmap.org/search' );
 
 		$headers = array(
-			'User-Agent' => 'SimpleReviewQR/' . SRQR_VERSION . '; ' . home_url( '/' ),
+			'User-Agent' => 'TlloancyReviewQR/' . SRQR_VERSION . '; ' . home_url( '/' ),
 		);
 		if ( '' !== $lang ) {
 			$headers['Accept-Language'] = $lang;
@@ -371,15 +388,16 @@ class SRQR_Places {
 			return $url;
 		}
 		$host = strtolower( $host );
-		if ( false === strpos( $host, 'maps.app.goo.gl' ) && false === strpos( $host, 'goo.gl' ) ) {
+		if ( ! in_array( $host, array( 'maps.app.goo.gl', 'goo.gl' ), true ) ) {
 			return $url;
 		}
 
-		$response = wp_remote_get(
+		// Read the Location header only: the redirect target is never requested.
+		$response = wp_safe_remote_get(
 			$url,
 			array(
 				'timeout'     => 8,
-				'redirection' => 5,
+				'redirection' => 0,
 			)
 		);
 		if ( is_wp_error( $response ) ) {

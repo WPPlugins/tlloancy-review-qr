@@ -2,7 +2,7 @@
 /**
  * Plugin Name: tlloancy Review QR
  * Description: Search a Google listing or paste any review link, then drop an editable heading and a QR code on the page.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: tlloancy
  * Text Domain: tlloancy-review-qr
  * Domain Path: /languages
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SRQR_VERSION', '1.0.0' );
+define( 'SRQR_VERSION', '1.0.1' );
 define( 'SRQR_FILE', __FILE__ );
 define( 'SRQR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SRQR_URL', plugin_dir_url( __FILE__ ) );

@@ -21,8 +21,11 @@ class SRQR_Render {
 			return '';
 		}
 
+		// The block loads its stylesheet by itself; the shortcode does not.
+		wp_enqueue_style( 'srqr-style' );
+
 		try {
-			$svg = SRQR_QR::svg( $attrs['url'], $attrs['size'] );
+			$svg = self::cached_svg( $attrs['url'], $attrs['size'] );
 		} catch ( Exception $e ) {
 			if ( current_user_can( 'edit_posts' ) ) {
 				return '<p class="srqr-error">' . esc_html( $e->getMessage() ) . '</p>';
@@ -64,6 +67,25 @@ class SRQR_Render {
 		</figure>
 		<?php
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * QR SVG for the front end, cached: building a QR in PHP is not free.
+	 *
+	 * @param string $url  URL.
+	 * @param int    $size Size.
+	 * @return string
+	 * @throws Exception When the URL cannot be encoded.
+	 */
+	public static function cached_svg( $url, $size ) {
+		$key = 'srqr_svg_' . md5( $url . '|' . (int) $size );
+		$hit = get_transient( $key );
+		if ( is_string( $hit ) && '' !== $hit ) {
+			return $hit;
+		}
+		$svg = SRQR_QR::svg( $url, $size );
+		set_transient( $key, $svg, WEEK_IN_SECONDS );
+		return $svg;
 	}
 
 	/**

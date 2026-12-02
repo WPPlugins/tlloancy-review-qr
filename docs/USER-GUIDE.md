@@ -1,6 +1,6 @@
 # tlloancy Review QR — User Guide
 
-*Version 1.0.0*
+*Version 1.0.1*
 
 tlloancy Review QR puts a short message and a QR code on a page. People scan the code and land on the review (or feedback) URL you chose. The destination can be Google, another platform, or any page on the web.
 
@@ -38,11 +38,11 @@ The QR is just a link. Examples that work as-is:
 - A form on your own site (`https://yoursite.com/feedback/`)
 - A booking or NPS page
 
-Paste the URL in the block search field or in **Review URL** in the sidebar.
+Paste the URL in the block search field or in **Review URL** in the sidebar. A short Google link is followed only for maps.app.goo.gl and goo.gl.
 
 ## Shortcode
 
-Saved cards on the settings page use a short id:
+Saved cards on the settings page use a short id. The shortcode loads the same stylesheet as the block:
 
 ```
 [tlloancy_review_qr id="ab12cd34"]

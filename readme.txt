@@ -4,9 +4,9 @@ Contributors: tlloancy
 Donate link: https://donorbox.org/wordpress-plugins
 Tags: qr, reviews, google, feedback, block
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,10 +85,22 @@ On your WordPress server, as SVG. Nothing is sent to a QR SaaS.
 
 == Changelog ==
 
+= 1.0.1 =
+* Security: short Google links are now resolved only for the exact hosts maps.app.goo.gl and goo.gl, with the safe HTTP API and no automatic redirect following (the previous substring test could be fooled by look-alike hostnames).
+* Fix: the stylesheet is now loaded when the QR is inserted with the shortcode (it only loaded for the block).
+* Performance: generated QR SVGs are cached, so the page no longer rebuilds the QR on every visit.
+* Place search results are cached for a day and rate-limited per user, to stay within Photon / Nominatim usage policies.
+* The User-Agent sent to the lookup services now identifies this plugin.
+* Fix: search text no longer loses backslashes.
+* Uninstall now cleans every site of a multisite network and removes the cached data.
+
 = 1.0.0 =
 * First release: listing search, any review URL, editable heading, local QR, English source (translatable via translate.wordpress.org).
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Security hardening of short-link resolution, shortcode styling fix, caching.
 
 = 1.0.0 =
 Initial release.

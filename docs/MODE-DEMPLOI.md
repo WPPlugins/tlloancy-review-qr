@@ -1,6 +1,6 @@
 # tlloancy Review QR — Mode d’emploi
 
-*Version 1.0.0*
+*Version 1.0.1*
 
 tlloancy Review QR place un court message et un QR code sur une page. Les visiteurs scannent le code et arrivent sur l’URL d’avis (ou de retour) que vous avez choisie. La destination peut être Google, une autre plateforme, ou n’importe quelle page.
 
@@ -38,11 +38,11 @@ Le QR n’est qu’un lien. Exemples qui fonctionnent tels quels :
 - un formulaire sur votre site (`https://votresite.com/avis/`)
 - une page de réservation ou de NPS
 
-Collez l’URL dans le champ de recherche du bloc ou dans **URL d’avis** de la colonne latérale.
+Collez l’URL dans le champ de recherche du bloc ou dans **URL d’avis** de la colonne latérale. Un lien court Google n’est suivi que pour maps.app.goo.gl et goo.gl.
 
 ## Code court
 
-Les cartes enregistrées dans les réglages utilisent un identifiant :
+Les cartes enregistrées dans les réglages utilisent un identifiant. Le code court charge la même feuille de style que le bloc :
 
 ```
 [tlloancy_review_qr id="ab12cd34"]
